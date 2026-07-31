@@ -1,0 +1,11 @@
+# Local state & variables
+*.tfstate
+*.tfstate.backup
+*.tfvars
+.terraform/
+.terraform.lock.hcl
+
+# GCP Service Account keys & credentials
+*.json
+!package.json
+!tsconfig.json

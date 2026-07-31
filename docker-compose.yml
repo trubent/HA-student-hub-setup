@@ -1,0 +1,26 @@
+services:
+  db:
+    image: postgres:15
+    restart: always
+    environment:
+      POSTGRES_USER: rosario
+      POSTGRES_PASSWORD: rosariopwd
+      POSTGRES_DB: rosariosis
+    volumes:
+      - ./data/db:/var/lib/postgresql/data
+
+  web:
+    image: rosariosis/rosariosis:master
+    restart: always
+    ports:
+      - "80:80"
+    depends_on:
+      - db
+    environment:
+      PGHOST: db
+      PGUSER: rosario
+      PGPASSWORD: rosariopwd
+      PGDATABASE: rosariosis
+      ROSARIOSIS_YEAR: 2026
+    volumes:
+      - ./data/rosariosis:/var/www/html

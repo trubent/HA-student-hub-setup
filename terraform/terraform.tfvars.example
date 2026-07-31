@@ -1,0 +1,11 @@
+project_id           = "your-gcp-project-id"
+region               = "us-central1"
+db_password          = "ChangeMeSuperSecure123!"
+
+# Optional: Path to Service Account JSON key (leave commented out if using gcloud auth application-default login)
+# credentials_file   = "path/to/service-account-key.json"
+
+# Cloudflare Configuration
+cloudflare_api_token = "your-cloudflare-api-token"
+cloudflare_zone_id   = "your-cloudflare-zone-id"
+domain_name          = "app.example.com"
